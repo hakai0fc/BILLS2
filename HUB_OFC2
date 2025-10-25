@@ -1,0 +1,496 @@
+--Load Orion Library
+local OrionLib = loadstring(game:HttpGet('https://raw.githubusercontent.com/hakaiofc/Base/main/HUBORION'))()
+--ANTI AFK
+pcall(function()
+    local VirtualUser = game:service'VirtualUser'
+    game:service'Players'.LocalPlayer.Idled:connect(function()
+        VirtualUser:CaptureController()
+        VirtualUser:ClickButton2(Vector2.new())
+    end)
+end)
+--GLOBALS
+local LP = game.Players.LocalPlayer
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local character = LP.Character or LP.CharacterAdded:Wait()
+_G.AutoPushUp = false
+_G.AutoStamina = false
+_G.AutoStamina2 = false
+_G.AutoStamina3 = false
+_G.AutoStamina4 = false
+_G.AutoStamina5 = false
+_G.AutoDumbell = false
+_G.AutoDumbell2 = false
+_G.TurboAnims = false
+local AutoFarmAllTools = false
+local AutoFarmAllTools2 = false
+--TURBO ANIMAÇÕES
+spawn(function()
+    while true do
+        if _G.TurboAnims then
+            local humanoid = character:FindFirstChild("Humanoid")
+            if humanoid then
+                for _, anim in humanoid:GetPlayingAnimationTracks() do
+                    anim:AdjustSpeed(99999)
+                end
+            end
+        end
+        task.wait(0.00001)
+    end
+end)
+--Auto PushUp
+function AutoPushUp()
+    local lutero = ReplicatedStorage:FindFirstChild("Lutero")
+    if not lutero then return end
+    local args = {"GiveHealthCuzPro", 2, 1}
+    local function executePushUp()
+        while _G.AutoPushUp do
+            for i = 1, 1.1 do
+                lutero:FireServer(unpack(args))
+                lutero:FireServer(unpack(args))
+                task.wait(0.000000049)
+            end
+        end
+    end
+    for i = 1, 1.1 do task.spawn(executePushUp) end
+end
+--Função AutoStamina
+function AutoStamina()
+    local staminaEvent = ReplicatedStorage:FindFirstChild("AddStaminaEvent")
+    if not staminaEvent then return end
+    local function executeStamina()
+        while _G.AutoStamina do
+            for i = 1, 12 do 
+                staminaEvent:FireServer()
+                staminaEvent:FireServer()
+                staminaEvent:FireServer()
+                staminaEvent:FireServer()
+                staminaEvent:FireServer()
+                staminaEvent:FireServer()
+                staminaEvent:FireServer()
+                staminaEvent:FireServer()
+                task.wait(0.00000049)
+            end
+        end
+    end
+    for i = 1, 14 do
+        task.spawn(executeStamina)
+    end
+end
+--Função AutoStamina2 aprimorada com controle via sliders
+function AutoStamina2()
+    local staminaEvent = ReplicatedStorage:FindFirstChild("AddStaminaEvent")
+    if not staminaEvent then return end
+    local loops = 12  
+    local delayTime = 0.000049 
+    local function executeStamina2()
+        while _G.AutoStamina2 do
+            for i = 1, loops do
+                staminaEvent:FireServer()
+                staminaEvent:FireServer()
+                staminaEvent:FireServer()
+            end
+            task.wait(delayTime)
+        end
+    end
+    local function setConfig(newLoops, newDelay)
+        loops = newLoops or loops
+        delayTime = newDelay or delayTime
+    end
+    _G.setAutoStaminaConfig = setConfig
+    for i = 1, 14 do
+        task.spawn(executeStamina2)
+    end
+end
+--Função AutoStamina3
+function AutoStamina3()
+    local staminaEvent = ReplicatedStorage:FindFirstChild("AddStaminaEvent")
+    if not staminaEvent then return end
+    local function executeStamina3()
+        while _G.AutoStamina3 do
+            for i = 1, 12 do 
+                staminaEvent:FireServer()
+                staminaEvent:FireServer()
+                staminaEvent:FireServer()
+                staminaEvent:FireServer()
+                staminaEvent:FireServer()
+                staminaEvent:FireServer()
+                staminaEvent:FireServer()
+                staminaEvent:FireServer()
+                task.wait(0.0000000000003)
+            end
+        end
+    end
+    for i = 1, 14 do
+        task.spawn(executeStamina3)
+    end
+end
+--Função AutoStamina4
+function AutoStamina4()
+    local staminaEvent = ReplicatedStorage:FindFirstChild("AddStaminaEvent")
+    if not staminaEvent then return end
+    local function executeStamina4()
+        while _G.AutoStamina4 do
+            for i = 1, 12 do 
+                staminaEvent:FireServer()
+                staminaEvent:FireServer()
+                staminaEvent:FireServer()
+                staminaEvent:FireServer()
+                staminaEvent:FireServer()
+                staminaEvent:FireServer()
+                staminaEvent:FireServer()
+                staminaEvent:FireServer()
+                task.wait(0.00000000003)
+            end
+        end
+    end
+    for i = 1, 14 do
+        task.spawn(executeStamina4)
+    end
+end
+--Função AutoStamina5
+function AutoStamina5()
+    local staminaEvent = ReplicatedStorage:FindFirstChild("AddStaminaEvent")
+    if not staminaEvent then return end
+    local function executeStamina5()
+        while _G.AutoStamina5 do
+            for i = 1, 12 do 
+                staminaEvent:FireServer()
+                staminaEvent:FireServer()
+                staminaEvent:FireServer()
+                staminaEvent:FireServer()
+                staminaEvent:FireServer()
+                staminaEvent:FireServer()
+                staminaEvent:FireServer()
+                staminaEvent:FireServer()
+                task.wait()
+            end
+        end
+    end
+    for i = 1, 14 do
+        task.spawn(executeStamina5)
+    end
+end
+--Função AutoDumbell()
+function AutoDumbell()
+    local LP = game.Players.LocalPlayer
+    local Backpack = LP:WaitForChild("Backpack")
+    local Character = LP.Character or LP.CharacterAdded:Wait()
+    task.spawn(function()
+        while _G.AutoDumbell do
+            local dumbells = {}
+            for _, container in ipairs({Character, Backpack}) do
+                for _, tool in ipairs(container:GetChildren()) do
+                    if tool:IsA("Tool") and tool.Name == "Dumbell" then
+                        table.insert(dumbells, tool)
+                    end
+                end
+            end
+            for _, dumbell in ipairs(dumbells) do
+                local event = dumbell:FindFirstChildWhichIsA("RemoteEvent")
+                if event then
+                    for i = 1, 1.2 do
+                        event:FireServer()
+                        event:FireServer()
+                    end
+                end
+            end
+            for i = 1, 2 do
+                task.spawn(function()
+                    for _, dumbell in ipairs(dumbells) do
+                        local event = dumbell:FindFirstChildWhichIsA("RemoteEvent")
+                        if event then
+                            for _ = 1, 1.2 do
+                                event:FireServer()
+                                event:FireServer()
+                            end
+                        end
+                    end
+                end)
+            end
+            task.wait(0.000000000000001)
+        end
+    end)
+end
+--Função AutoDumbell2 
+function AutoDumbell2()
+    local LP = game.Players.LocalPlayer
+    task.spawn(function()
+        while _G.AutoDumbell2 do
+            local dumbell = LP.Character and LP.Character:FindFirstChild("Dumbell")
+            if dumbell then
+                local dumbellEvent = dumbell:FindFirstChild("Event")
+                if dumbellEvent then
+                    for _ = 1, 1.3 do
+                        dumbellEvent:FireServer()
+                        dumbellEvent:FireServer()
+                    end
+                end
+            end
+            task.wait(0.000000000000000000000029888)
+        end
+    end)
+end
+--Função Clonetool
+function CloneTool()
+    local tool = LP.Character:FindFirstChildOfClass("Tool") or LP.Backpack:FindFirstChildOfClass("Tool")
+    if not tool then return end
+    local clone = tool:Clone()
+    if tool.Name == "Dumbell" then
+        local remoteEvent = tool:FindFirstChildWhichIsA("RemoteEvent")
+        if remoteEvent then
+            tool.Activated:Connect(function()
+                remoteEvent:FireServer()
+            end)
+            clone.Activated:Connect(function()
+                remoteEvent:FireServer()
+            end)
+        end
+    end
+    for _, obj in ipairs(tool:GetDescendants()) do
+        local new = obj:Clone()
+        new.Parent = clone:FindFirstChild(obj.Parent.Name) or clone
+    end
+    clone.Parent = LP.Backpack
+end
+--Equip All Tools 
+function EquipAllTools()
+    local function equipToolsInContainer(container)
+        for _, tool in ipairs(container:GetChildren()) do
+            if tool:IsA("Tool") and tool.Parent ~= LP.Character then
+                tool.Parent = LP.Character
+            end
+        end
+    end
+    equipToolsInContainer(LP.Character)
+    equipToolsInContainer(LP.Backpack)
+end
+--Interface
+local Window = OrionLib:MakeWindow({
+    Name = "BILLS_OFC HUB",
+    HidePremium = false,
+    SaveConfig = true,
+    ConfigFolder = "OrionTest",
+    IntroEnabled = false
+})
+local HubTab = Window:MakeTab({
+    Name = "Menu Exclusivo",
+    Icon = "rbxassetid://4483345998",
+    PremiumOnly = false
+})
+HubTab:AddSection({ Name = "Auto-Farm" })
+HubTab:AddToggle({ Name = "Auto PushUp", Default = false, Callback = function(v) _G.AutoPushUp = v if v then AutoPushUp() end end })
+HubTab:AddToggle({ Name = "Auto Stamina", Default = false, Callback = function(v) _G.AutoStamina = v if v then AutoStamina() end end })
+HubTab:AddToggle({ Name = "Auto Stamina2", Default = false, Callback = function(v) _G.AutoStamina2 = v if v then AutoStamina2() end end })
+HubTab:AddToggle({
+    Name = "Auto Dumbell",
+    Default = false,
+    Callback = function(v)
+        _G.AutoDumbell = v
+        if v then
+            AutoDumbell()  
+        end
+    end
+})
+HubTab:AddToggle({
+    Name = "Auto Dumbell2",
+    Default = false,
+    Callback = function(v)
+        _G.AutoDumbell2 = v
+        if v then
+            AutoDumbell2()  
+        end
+    end
+})
+HubTab:AddToggle({ Name = "Turbo Animações", Default = false, Callback = function(v) _G.TurboAnims = v end })
+local ToolTab = Window:MakeTab({
+    Name = "Funções Tool",
+    Icon = "rbxassetid://4483345998",
+    PremiumOnly = false
+})
+ToolTab:AddButton({ Name = "Clonar Tool Equipada", Callback = CloneTool })
+ToolTab:AddButton({ Name = "Equipar Todas Tools", Callback = EquipAllTools })
+ToolTab:AddToggle({
+    Name = "AutoFarm Tools Equipadas (Loop)",
+    Default = false,
+    Callback = function(value)
+        AutoFarmEquipped = value
+        task.spawn(function()
+            while AutoFarmEquipped do
+                local LP = game.Players.LocalPlayer
+                local char = LP.Character
+                if char then
+                    for _, tool in ipairs(char:GetChildren()) do
+                        if tool:IsA("Tool") then
+                            local remote = tool:FindFirstChildWhichIsA("RemoteEvent", true)
+                            if remote then
+                                for _ = 1, 1.2 do
+                                    remote:FireServer()
+                                    task.wait()
+                                end
+                            end
+                        end
+                    end
+                end
+                task.wait(0.000000000001) 
+            end
+        end)
+    end
+})
+ToolTab:AddToggle({
+    Name = "Auto Use Tools (Toggle)",
+    Default = false,
+    Callback = function(value)
+        AutoFarmAllTools = value
+        local delay_ = 1
+        local activationsPerCycle = 1
+        if value then
+            task.spawn(function()
+                local Backpack = LP:FindFirstChildOfClass("Backpack")
+                for _, tool in ipairs(Backpack:GetChildren()) do
+                    if tool:IsA("Tool") then
+                        tool.Parent = LP.Character
+                        task.spawn(function()
+                            while AutoFarmAllTools do
+                                for i = 1, activationsPerCycle do
+                                    if not AutoFarmAllTools then break end
+                                    tool:Activate()
+                                    task.wait(delay_)
+                                end
+                                task.wait(0.00000000000001)
+                            end
+                            if tool and tool.Parent == LP.Character then
+                                tool.Parent = Backpack
+                            end
+                        end)
+                    end
+                end
+            end)
+        else
+            local Backpack = LP:FindFirstChildOfClass("Backpack")
+            for _, tool in ipairs(LP.Character:GetChildren()) do
+                if tool:IsA("Tool") then
+                    tool.Parent = Backpack
+                end
+            end
+        end
+    end
+})
+ToolTab:AddToggle({
+    Name = "Auto Use Tool",
+    Default = false,
+    Callback = function(value)
+        AutoFarmAllTools2 = value
+        local delay_ = 0.275  
+        local activationsPerCycle = 1
+        local nomeDaToolDesejada = "Spam Tool Lite" 
+        if value then
+            local Backpack = LP:FindFirstChildOfClass("Backpack")
+            local Character = LP.Character
+            for _, tool in pairs(Backpack:GetChildren()) do
+                if tool:IsA("Tool") and tool.Name == nomeDaToolDesejada then
+                    tool.Parent = Character
+                end
+         end
+            task.spawn(function()
+                while AutoFarmAllTools2 do
+                    local toolsEquipped = false
+                    for _, tool in pairs(Character:GetChildren()) do
+                        if tool:IsA("Tool") and tool.Name == nomeDaToolDesejada then
+                            toolsEquipped = true
+                            tool:Activate()
+                            task.wait(delay_)
+                        end
+                    end
+                    if not toolsEquipped then
+                        task.wait(0.4)
+                    else
+                        task.wait(0.00000000000000000001)
+                    end
+                end
+            end)
+        else
+            local Backpack = LP:FindFirstChildOfClass("Backpack")
+            local Character = LP.Character
+            for _, tool in pairs(Character:GetChildren()) do
+                if tool:IsA("Tool") and tool.Name == nomeDaToolDesejada then
+                    tool.Parent = Backpack
+                end
+            end
+        end
+    end
+})
+ToolTab:AddToggle({
+    Name = "AutoFarm Turbo Extremo (Sem Animação)",
+    Default = false,
+    Callback = function(Value)
+        AutoFarmAllTools = Value
+        task.spawn(function()
+            while AutoFarmAllTools do
+                local LP = game.Players.LocalPlayer
+                local function farmTools(container)
+                    for _, tool in ipairs(container:GetChildren()) do
+                        if tool:IsA("Tool") then
+                            local remote = tool:FindFirstChildWhichIsA("RemoteEvent", true)  
+                            if remote then
+                                for _ = 1, 1.2 do
+                                    remote:FireServer()  
+                                end
+                            end
+                        end
+                    end
+                end
+                local char = LP.Character
+                local backpack = LP:FindFirstChild("Backpack")
+
+                if char then farmTools(char) end
+                if backpack then farmTools(backpack) end
+                task.wait(0.000000013)  
+            end
+        end)
+    end
+})
+local StaminasTab = Window:MakeTab({
+    Name = "Staminas+",
+    Icon = "rbxassetid://4483345998",
+    PremiumOnly = false
+})
+StaminasTab:AddToggle({ Name = "Auto Stamina1", Default = false, Callback = function(v) _G.AutoStamina3 = v if v then AutoStamina3() end end })
+StaminasTab:AddToggle({ Name = "Auto Stamina2", Default = false, Callback = function(v) _G.AutoStamina4 = v if v then AutoStamina4() end end })
+StaminasTab:AddToggle({ Name = "Auto Stamina3", Default = false, Callback = function(v) _G.AutoStamina5 = v if v then AutoStamina5() end end })
+--WinsTab
+local WinsTab = Window:MakeTab({
+    Name = "Torneio",
+    Icon = "rbxassetid://4483345998",
+    PremiumOnly = false
+})
+--Variável controladora do toggle
+local AutoWin = false
+WinsTab:AddToggle({
+    Name = "Auto Torneio",
+    Default = false,
+    Callback = function(state)
+        AutoWin = state
+        local Players = game:GetService("Players")
+        local player = Players.LocalPlayer
+        local targetPosition = Vector3.new(451, -35, 529)
+        task.spawn(function()
+            while AutoWin do
+                local char = player.Character
+                if char and char:FindFirstChild("HumanoidRootPart") then
+                    char.HumanoidRootPart.CFrame = CFrame.new(targetPosition)
+                end
+                task.wait(0.68)
+            end
+        end)
+    end
+})
+local ExtrasTab = Window:MakeTab({
+    Name = "FUNÇÕES A+",
+    Icon = "rbxassetid://4483345998",
+    PremiumOnly = false
+})
+ExtrasTab:AddSection({ Name = "FUNÇÕES ADICIONAIS" })
+ExtrasTab:AddButton({ Name = "InfiniteYield", Callback = function() loadstring(game:HttpGet('https://raw.githubusercontent.com/hakai0fc/EdgeIY/refs/heads/main/infiniteyield'))() end })
+ExtrasTab:AddButton({ Name = "FarmHub", Callback = function() loadstring(game:HttpGet("https://raw.githubusercontent.com/hakai0fc/HubFarm/refs/heads/main/CK"))() end })
+ExtrasTab:AddButton({ Name = "OPSTAMINA-Farme", Callback = function() loadstring(game:HttpGet('https://raw.githubusercontent.com/hakaiofc/STAMINA2/refs/heads/main/LUTERO'))() end })
+ExtrasTab:AddButton({ Name = "STAMINA INSTANTANEA", Callback = function() loadstring(game:HttpGet('https://raw.githubusercontent.com/hakaiofc/STAMINA3/refs/heads/main/LUTERO'))() end })
